@@ -29,7 +29,17 @@ set nat source rule 10 outbound-interface eth0 <br>
 set nat source rule 10 source address 172.16.50.0/29 <br>
 set nat source rule 10 translation address masquerade <br>
 
+set nat source rule 15 description "NAT FROM LAN to WAN" <br>
+set nat source rule 15 outbound-interface eth0 <br>
+set nat source rule 15 source address 172.16.150.0/24 <br>
+set nat source rule 15 translation address masquerade <br>
 
+set nat source rule 20 description "NAT FROM MGMT to WAN" <br>
+set nat source rule 20 outbound-interface eth0 <br>
+set nat source rule 20 source address 172.16.200.0/29 <br>
+set nat source rule 20 translation address masquerade <br>
+commit <br>
+save <br>
 
 nat destination: <br>
 set nat destination rule 10 description "HTTP->Nginx" <br>
@@ -38,6 +48,8 @@ set nat destination rule 10 destination inbound-interface eth0 <br>
 set nat destination rule 10 protocol tcp <br>
 set nat destination rule 10 translation address 172.16.50.3 <br>
 set nat destination rule 10 translation port 80 <br>
+commit <br>
+save <br>
 
 
 
