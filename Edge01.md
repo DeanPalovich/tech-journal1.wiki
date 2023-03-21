@@ -1,28 +1,28 @@
-configurations:
+configurations: <br>
 
-setting hostname
-set system host-name edge01-dean
-commit save
+setting hostname <br>
+set system host-name edge01-dean <br>
+commit save <br>
 
-interfaces:
-set interfaces ethernet eth0 description SEC350-WAN
-set interfaces ethernet eth1 description Dean-DMZ
-set interfaces ethernet eth1 description Dean-LAN
+interfaces: <br>
+set interfaces ethernet eth0 description SEC350-WAN <br>
+set interfaces ethernet eth1 description Dean-DMZ <br>
+set interfaces ethernet eth1 description Dean-LAN <br>
 
-set interfaces ethernet eth0 address 10.0.17.131
-set interfaces ethernet eth1 address 172.16.50.2/29
-set interfaces ethernet eth2 address 172.16.150.2/24
-commit
-save
+set interfaces ethernet eth0 address 10.0.17.131 <br>
+set interfaces ethernet eth1 address 172.16.50.2/29 <br>
+set interfaces ethernet eth2 address 172.16.150.2/24 <br>
+commit <br>
+save <br>
 
-Protocols: 
-set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
-set system name-server 10.0.17.2
-commit
-save
+Protocols: <br>
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2 <br>
+set system name-server 10.0.17.2 <br>
+commit <br>
+save <br>
 
-nat:
-nat source:
+nat: <br>
+nat source: <br>
 
-nat destination:
+nat destination: <br>
 
