@@ -18,6 +18,8 @@ save <br>
 Protocols: <br>
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2 <br>
 set system name-server 10.0.17.2 <br>
+set protocols rip interface eth0 <br>
+set protocols rip network 172.16.200.0/28 <br>
 commit <br>
 save <br>
 
