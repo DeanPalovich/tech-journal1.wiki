@@ -22,7 +22,25 @@ commit <br>
 save <br>
 
 nat: <br>
+
 nat source: <br>
+set nat source rule 10 description "NAT FROM DMZ to WAN" <br>
+set nat source rule 10 outbound-interface eth0 <br>
+set nat source rule 10 source address 172.16.50.0/29 <br>
+set nat source rule 10 translation address masquerade <br>
+
+
 
 nat destination: <br>
+set nat destination rule 10 description "HTTP->Nginx" <br>
+set nat destination rule 10 destination port 80 <br>
+set nat destination rule 10 destination inbound-interface eth0 <br>
+set nat destination rule 10 protocol tcp <br>
+set nat destination rule 10 translation address 172.16.50.3 <br>
+set nat destination rule 10 translation port 80 <br>
+
+
+
+
+
 
