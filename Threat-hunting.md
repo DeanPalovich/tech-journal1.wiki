@@ -77,3 +77,20 @@ you will need to put quotes around "Program Files (x86)" to get into it
         )
 
         powershell -command "$string = '%input%'; $match = select-string 'HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Schedule\\\\TaskCache\\\\Tree.*\\\\(\S*)\\r\\n' -inputobject $string; $taskName = $match.Matches.groups[1].value; $task = Get-ScheduledTask | where TaskName -EQ $taskName; $jsonTask = $task.Actions | ConvertTo-Json -Compress; try{$stream = [System.IO.StreamWriter]::new( '%logFile%', $true );'{\"ScheduledTaskAR\": ' + $jsonTask + ', \"TaskName\": \"' + $taskName + '\"}' | ForEach-Object{ $stream.WriteLine( $_ ) }}finally{$stream.close()}; exit"
+
+## Wazuh manager 
+now we go to /var/ossec/etc/ossec.conf and add the following
+
+        <command>
+           <name>analyze-scheduled-task</name>
+           <executable>analyze-scheduled-task.cmd</executable>
+           <timeout_allowed>no</timeout_allowed>
+        </command>
+
+        <active-response>
+           <disabled>no</disabled>
+           <command>analyze-scheduled-task</command>
+           <location>local</location>
+           <rules_id>115006</rules_id>
+        </active-response>
+
