@@ -94,3 +94,65 @@ now we go to /var/ossec/etc/ossec.conf and add the following
            <rules_id>115006</rules_id>
         </active-response>
 
+now restart the service by 
+
+        systemctl restart wazuh-manager
+
+now we go to /var/ossec/etc/shared/default/agent.conf to put in the following
+
+        <agent_config os="windows">
+          <localfile>
+            <location>logs\scheduled-tasks.log</location>
+            <log_format>syslog</log_format>
+          </localfile>
+        </agent_config>
+
+now we can go back to /var/ossec/etc/rules/local_rules.xml
+
+        <command>
+           <name>analyze-scheduled-task</name>
+           <executable>analyze-scheduled-task.cmd</executable>
+           <timeout_allowed>no</timeout_allowed>
+        </command>
+
+        <active-response>
+           <disabled>no</disabled>
+           <command>analyze-scheduled-task</command>
+           <location>local</location>
+           <rules_id>115006</rules_id>
+        </active-response>
+
+Restart Wazuh 
+
+        systemctl restart wazuh-manager
+
+head back to the /var/ossec/etc/shared/default/agent.conf
+
+        <agent_config os="windows">
+          <localfile>
+            <location>logs\scheduled-tasks.log</location>
+            <log_format>syslog</log_format>
+          </localfile>
+        </agent_config>
+
+go to /var/ossec/etc/rules/local_rules.xml
+
+        <rule id="115008" level="10">
+          <decoded_as>json</decoded_as>
+          <field name="ScheduledTaskAR.Arguments" type="pcre2" negate="yes">^null$</field>
+          <field name="TaskName" type="pcre2">(.|\s)*\S(.|\s)*</field>
+          <description>A new scheduled task "$(TaskName)" has been created on "$(ScheduledTaskAR.CimSystemProperties.ServerName)". The task will execute the command - "$(ScheduledTaskAR.Execute) $(ScheduledTaskAR.Arguments)".</description>
+          <mitre>
+              <id>T1053</id>
+          </mitre>
+        </rule>
+  
+        <rule id="115009" level="10">
+          <decoded_as>json</decoded_as>
+          <field name="ScheduledTaskAR.Arguments" type="pcre2">^null$</field>
+          <field name="TaskName" type="pcre2">(.|\s)*\S(.|\s)*</field>
+          <description>A new scheduled task "$(TaskName)" has been created on "$(ScheduledTaskAR.CimSystemProperties.ServerName)". The task will execute the command - "$(ScheduledTaskAR.Execute)".</description>
+          <mitre>
+              <id>T1053</id>
+          </mitre>
+        </rule>
