@@ -156,3 +156,10 @@ go to /var/ossec/etc/rules/local_rules.xml
               <id>T1053</id>
           </mitre>
         </rule>
+
+Restart Wazuh 
+
+        systemctl restart wazuh-manager
+
+
+Now you have Sysmon on wazuh to monitor windows
