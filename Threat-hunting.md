@@ -180,6 +180,127 @@ Now that you ran that script a wineventlog will now be there
 Now you can run the Apt agent client 
 
 
+Events Detected by APT-Hunter 
+
+[ T1086 ] Detecting Powershell with Suspicious Argument using sysmon logs 
+
+[ T1543 ] Detecting Sc.exe manipulating windows services 
+
+[ T1059 ] Detecting wscript or cscript running script 
+
+[ T1218.005 ] Detecting Mshta found running in the system 
+
+[T1053] Detecting Scheduled Task manipulation 
+
+[T1047] Command run remotely Using WMI 
+
+[T1082] System Information Discovery 
+
+[T1117] Bypassing Application Whitelisting with Regsvr32 
+
+Prohibited Process connecting to the internet 
+
+Detecting Psexec running in the system 
+
+Detecting Prohibited Process connecting to the internet 
+
+Detect Exchange Web service exploitation, such as ( CVE-2020-0688 ) 
+
+Detecting password spray attack using security logs
+
+Detecting Pass the hash attack using security logs 
+
+Detecting Suspicious Attempt to enumerate users or groups using security logs 
+
+Detecting Powershell Operation including TEMP Folder using Powershell operational logs 
+
+Detecting Suspicious PowerShell commands using multiple event IDs using Powershell operational logs
+
+Detecting Suspicious PowerShell commands using multiple event IDs using Powershell logs 
+
+Detecting connecting RDP from socks proxy using terminal services logs 
+
+Detecting connecting RDP from public IP using terminal services logs 
+
+Detecting connection is initiated using WinRM from machine Powershell remoting 
+
+Detecting connection is initiated using WinRM to machine Powershell remoting 
+
+Detecting User Creation using Net command using security logs 
+
+Detecting Process running in suspicious location using security logs 
+
+Detecting Privilege Escalation using Token Elevation using security logs 
+
+Detecting suspicious executable running using security logs 
+
+Detecting suspicious PowerShell commands using security logs 
+
+Detecting User Created through management interface using security logs 
+
+Detecting Windows shutting down Events using security logs 
+
+Detecting User added to local group using security logs 
+
+Detecting User added the user to a global group using security logs 
+
+Detecting User added the user to a universal group using security logs 
+
+Detecting User removed from the global group using security logs 
+
+Detecting User removed from the universal group using security logs 
+
+Detecting User removed from the local group using security logs 
+
+Detecting User removed from the global group using security logs 
+
+Detecting User account removed using security logs 
+
+Detecting Audit log cleared 
+
+Detecting System audit policy changes using security logs 
+
+Detecting scheduled tasks creation using security logs 
+
+Detecting scheduled task deletion using security logs 
+
+Detecting scheduled task updates using security logs 
+
+Detecting schedule task enabled using security logs 
+
+Detecting schedule task disabled using security logs 
+
+Detecting Windows Defender took action against Malware using windows defender logs 
+
+Detecting Windows Defender failed to take action against Malware using windows defender logs 
+
+Detecting Windows Defender Found Malware using windows defender logs 
+
+Detecting Windows Defender deleted history of malware using windows defender logs 
+
+Detecting Windows Defender detected suspicious behavior Malware using windows defender logs 
+
+Detecting Windows Defender real-time protection disabled using windows defender logs 
+
+Detecting Windows Defender real-time protection configuration changed using windows defender logs 
+
+Detecting Windows Defender scanning for malware is disabled using windows defender logs 
+
+Detecting schedule task registered using scheduled tasks log Detecting schedule task updated using scheduled tasks log 
+
+Detecting schedule task deleted using scheduled tasks log 
+
+Detecting System Logs cleared using system logs 
+
+Detecting Service Installed with executable in TEMP Folder using system logs 
+
+Detecting Service installed in the system using system logs 
+
+Detecting Service start type changed using system logs 
+
+Detecting service state changed using system logs
+
+
 
 
 
