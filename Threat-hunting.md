@@ -163,3 +163,24 @@ Restart Wazuh
 
 
 Now you have Sysmon on wazuh to monitor windows
+
+## w1
+Adding Apt Hunter 
+ download this zip file https://github.com/ahmedkhlief/APT-Hunter/releases/download/v1.1-Stable/APT-Hunter-main-Windows-V1.1-Stable.zip
+Open up Windows Powershell and put this command 
+
+![image](https://user-images.githubusercontent.com/123338565/236299585-bd0abf49-25bd-4fd8-be45-841ceeaffc42.png)
+
+![image](https://user-images.githubusercontent.com/123338565/236299630-129364b3-727d-47bc-9465-4845d87e4995.png)
+
+Now that you ran that script a wineventlog will now be there
+
+![image](https://user-images.githubusercontent.com/123338565/236300197-91c760cc-0a9a-40e7-877a-862ea5738b28.png)
+
+Now you can run the Apt agent client 
+
+
+
+
+
+        
