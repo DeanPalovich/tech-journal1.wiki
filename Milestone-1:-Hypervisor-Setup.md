@@ -1,10 +1,11 @@
 ## ESXI Installation
 * First you want to check the Ip address you have in your network assignments which will be under the IPMI column. Once you go to that Ip address you must enter the credential you got from your professor to login and enter remote control then to IKVM/HTML5 to interact remotely to the server.
 
-* test here
+* Install Rufus with ESXI 7 or 8 on the USB. You'll see an image like down below if your Rufus drive is set to go. 
 
 ![Screenshot 2024-01-23 195005](https://github.com/DeanPalovich/tech-journal1/assets/123338565/272fb265-67e9-4223-a181-b684cdea32b3)
-
+* Plug the USB in the server and reboot the server. 
+* Enter Bios 
 
 ## Milestone 2
 ### Basic Config
