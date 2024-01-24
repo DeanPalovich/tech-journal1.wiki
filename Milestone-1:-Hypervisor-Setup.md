@@ -125,6 +125,10 @@
 * you should be able to access champlain.edu and use tracepath in the console as well as ip address 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/eca1fbd1-f304-43a7-bba7-31ef6135ce49)
 
+## ESXI Update Installation
+* If you want to update Your ESXI, put your host into maintenance mode. run the installer again on your server as you were in steps 1.
+* When updating make sure to click your local device data and click upgrade and preserve data, let the installer run and now you should have an updated Esxi to work on. 
+
 
 
 
