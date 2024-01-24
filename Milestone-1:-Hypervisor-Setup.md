@@ -1,7 +1,7 @@
 ## ESXI Installation
 * First you want to check the Ip address you have in your network assignments which will be under the IPMI column. Once you go to that Ip address you must enter the credential you got from your professor to login and enter remote control then to IKVM/HTML5 to interact remotely to the server.
 
-test here
+* test here
 
 ![Screenshot 2024-01-23 195005](https://github.com/DeanPalovich/tech-journal1/assets/123338565/272fb265-67e9-4223-a181-b684cdea32b3)
 
