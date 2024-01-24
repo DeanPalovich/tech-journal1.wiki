@@ -17,6 +17,12 @@
 * restart and now you should be able to ping and have the ability to go into the vSphere that was made by using the IP in a new tab.
  
 ## ISOS and Networking
+* Use your credentials to enter vSphere and go into storage and pick datastore1. Rename the datastore to datastore1-super #number you were given (for me datastore1-super16)
+* Create a new datastore and name it datastore2-super #number you were given and select the drive and set to use full disk on VMFS6
+* Go into datastore2 and make a new folder called isos
+![Screenshot 2024-01-23 232916](https://github.com/DeanPalovich/tech-journal1/assets/123338565/8b78bfee-2274-4ec1-a4ba-ee96dfe5db02)
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/e49d7acb-0a27-4cdd-a807-a518fdd76228)
+
 ### Basic Config
 Start by adding two new admin users, one named deployer
 
