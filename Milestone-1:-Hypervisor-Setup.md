@@ -32,7 +32,14 @@
 ![Screenshot 2024-01-23 233849](https://github.com/DeanPalovich/tech-journal1/assets/123338565/bfe60cd0-74b0-4752-bb82-3aa8d39c88db)
 
 
-### Basic Config
+## 480-fw
+* Create a new VM using vyos by clicking create new virtual machine tab
+*  name it 480-FW with Compatibility ESXi , Guest OS LInux, Guest OS version Debian Linux 10 64bit
+![Screenshot 2024-01-23 234501](https://github.com/DeanPalovich/tech-journal1/assets/123338565/3e410117-5a03-4546-b3c4-91988c343184)
+
+*select datastore 2
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/84056dad-e233-4486-94af-8e51230b0838)
+
 Start by adding two new admin users, one named deployer
 
 Configuration in Ubuntu is a little different then other OS's
