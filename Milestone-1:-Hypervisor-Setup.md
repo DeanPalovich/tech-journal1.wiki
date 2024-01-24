@@ -1,62 +1,236 @@
-DHCP1 Configuration
-Milestone 1
+# MGMT2 Configuration
+## Milestone 1
 N/A
+## Milestone 2
+### Basic Config
+Start by adding two new admin users, one named deployer
 
-Milestone 2
-Configure basic IP addressing, gateway, etc. through nmtui
+Configuration in Ubuntu is a little different then other OS's
 
-IP: 172.16.1.10-11/24
-DNS Servers: 172.16.1.12,13
-Gateway: 172.16.1.2
-Hostname: DHCP1-TEAM3
-Search Domain: team3.local
-Create two new admin accounts, one named deployer
+Start by navigating to the file housing the netplan yaml file
 
-This is for later use
+`nano /etc/netplan/"filename.yaml"`
 
-DHCP Install and Setup
-Utilize yum to install the DHCP services
+Add the corresponding network information below your network interface
 
-Configure the DHCP service
+`      dhcp4: no`
 
-nano /etc/dhcp/dhcpd.conf
+`      addresses: [172.16.1.151/24]`
 
-Add a few lines detailing the IP range and network information for the service
+`      gateway4: 172.16.1.2`
 
-subnet 172.16.1.0 netmask 255.255.255.0 {
+`      nameservers:`
 
-      option routers 172.16.1.2;
+`        addresses: [172.16.1.12, 172.16.1.13]`
 
-      option subnet-mask 255.255.255.0;
+After the network information is input into the file save and exit
 
-      option domain-name "team3.local";
+Run `netplan apply` to update the network information on the system
 
-      option domain-name-servers 172.16.1.12, 172.16.1.13;
+Now after we also had to navigate to the systemd-resolved file to configure DNS resolution
 
-      range 172.16.1.100 172.16.1.150;
+`nano /etc/systemd/resolved.conf`
 
-Save the changes and quit the config file
+Add the networks current DNS address and secondary DNS address to the respective "DNS" and "FallbackDNS" lines
 
-Start the DHCP service using the default systemctl command and enable it to run on boot
+Close and save the file, then restart the systemd-resolved service
 
-Configure the firewall to intake incoming DHCP requests
+To finish configuration, edit the hostname file to change the systems hostname
 
-firewall-cmd --add-service=dhcp --permanent
+`nano /etc/hostname`
 
-Always add the --permanent to allow it to stay after restart
+After the change reboot the system to have it take effect
 
-For redundancy configure DHCP2 in the same manner, but now that DHCP is working, [WKS1-2](https://github.com/DeanPalovich/TEAM3-journal/wiki/Milestone-2#wks1-2) can run using DHCP
+That's it for basic config, now we move on to installing ansible
 
-DHCP2 Configuration
-Milestone 1
-N/A
+[*******BE SURE TO CONFIG UTIL FIRST*******](https://github.com/DeanPalovich/TEAM3-journal/wiki/Milestone-2#util)
 
-Milestone 2
-Configure basic IP addressing, gateway, etc. through nmtui
+### Ansible installation and SSH
 
-IP: 172.16.1.10-11/24
-DNS Servers: 172.16.1.12,13
-Gateway: 172.16.1.2
-Hostname: DHCP1-TEAM3
-Search Domain: team3.local
-Follow similar config as above, changing addresses where necessary
+Install Ansible and its requirements using the apt command
+
+`sudo apt install ansible sshpass python3-paramiko`
+
+Create a new file within /etc/sudoers to allow the deployer user to elevate without a password
+
+`nano /etc/sudoers/team3`
+
+Add the line "deployer   ALL=(ALL)   NOPASSWD: ALL"
+
+Save and exit the file
+
+Create a new RSA key pair to be used between systems for SSH Pub Key Authentication
+
+`ssh-keygen -f deployer_rsa`
+
+Enter an appropriate passphrase when prompted
+
+Utilize `ssh-copy-id` to copy the public key onto the systems needed, in this case DHCP1/2 and util
+
+`ssh-copy-id -i deployer_rsa.pub deployer@util-team3`
+
+After the key is copied onto all the corresponding systems, enable the SSH authentication agent and add time for the agent to authenticate keys
+
+`eval $(ssh-agent)`
+
+`ssh-add -t 10000 deployer_rsa`
+
+After completion all systems with the copied RSA key should allow free (passwordless) access to the systems through SSH
+
+
+## Final Milestone
+
+Create Ansible roles by:
+
+       mkdir -p ansible/roles
+
+next go into that directory
+
+       cd ansible/
+
+now you can add a inventory file such as inventory.txt
+
+       nano inventory.txt 
+
+add the following machines
+
+       dhcp1-team3
+       dhcp2-team3
+       util-team3
+
+now you can check the ping by:
+
+       ansible all -m ping -i inventory.txt
+
+You should see a green SUCCESS for each machine
+
+You can also check their Ids by 
+
+       ansible all -a id -i inventory.txt
+
+
+To install a yum playbook command for Nginx
+
+You need to install the role through Ansible Galaxy
+
+       ansible-galaxy install geerlingguy.nginx -p roles/
+
+Next make a playbook yml for Nginx 
+
+       Nano Nginx.yml
+
+add the following information in the file
+
+       ---
+       - name: Install Nginx package util-team3
+         hosts: util-team3
+         become: true
+         roles: 
+         - geerlingguy.nginx 
+
+         tasks:
+         - name: Install Nginx package
+           yum:
+             name: nginx
+             state: present
+
+Now run the following command to run the playbook
+
+       ansible-playbook -i inventory.txt Nginx.yml
+
+Now Nginx will be on Util-team3 
+
+-----------------------------------------------
+
+To add a local user with ansible playbook 
+
+Next make a playbook yml for add user 
+
+       Nano add-user.yml
+
+add the following information in the file
+
+       ---
+       - name: Add user dan
+         hosts: util-team3
+         become: true
+         
+         tasks:
+         - name: Install Nginx package
+           user:
+             name: dan
+             home: /home/dan
+             password: "{{ 'SYS265' | password_hash('sha512') }}"
+
+Now run the following command to run the playbook
+
+       ansible-playbook -i inventory.txt add-user.yml
+
+Now dan will be on Util-team3 
+
+-----------------------------------------------
+
+To install a Apt playbook command for Apache
+
+You need to install the role through Ansible Galaxy
+
+       ansible-galaxy install geerlingguy.apache -p roles/
+
+Next make a playbook yml for Apache 
+
+       Nano Apache2.yml
+
+add the following information in the file
+
+       ---
+       - name: Install Apache2 package mgmt2
+         hosts: localhost
+         become: true
+         roles: 
+         - geerlingguy.apache 
+
+         tasks:
+         - name: update package cache
+          apt:
+            update_cache: yes
+         - name: Install Apache2 package
+           apt: 
+             name: apache2
+             state: present
+
+Now run the following command to run the playbook
+
+       ansible-playbook Apache2.yml
+
+Now Apache will be on mgmt2
+
+-----------------------------------------------
+
+To add a windows domain user with ansible playbook 
+
+Next make a playbook yml for add user 
+
+       Nano windows-add-user.yml
+
+add the following information in the file
+
+       ---
+       - name: Add user dan windows domain user
+         hosts: mgmt1-team3
+         become: true
+         
+         tasks:
+         - name: Create the user
+           win_user:
+              name: dan
+              password: "{{ 'SYS265' | win_bcrypt }}"
+              groups:
+                - Users
+                - Administrators
+              state: present
+
+Now run the following command to run the playbook
+
+       ansible-playbook -i inventory.txt windows-add-user.yml
+
+Now dan will be a windows admin user
