@@ -7,12 +7,16 @@
 * Plug the USB in the server and reboot the server. 
 * Enter Bios by clicking F11 when booting, Select UEFI drive and wait for the installer to load.
 * Enter a new root password, and finish installing ESXI
-
+* Once installed remove the USB and reboot.
+* press F2 and enter credentials to configure ESXI should look like something like this
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/bc542eb7-cd84-4f68-9a82-36e32c9fd229)
-
-* Onc
-
-## Milestone 2
+* Go into configure management network.
+* select Network Adapter and uncheck the top one and check the 2nd one so it says its connected.
+* Go back and then go into IPv4 addresses and enable static IPv4 and enter your network information.
+* In DNS configurations, disable automatic DNS servers and enter the DNS information. 
+* restart and now you should be able to ping and have the ability to go into the vSphere that was made by using the IP in a new tab.
+ 
+## ISOS and Networking
 ### Basic Config
 Start by adding two new admin users, one named deployer
 
