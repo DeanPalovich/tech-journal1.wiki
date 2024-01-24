@@ -104,4 +104,27 @@
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/57bb3c03-a115-47ce-b322-df4b8a990170)
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/7ab785c8-4286-438e-a164-770db03bdab5)
 
+* power on the xbuntu and select minimal installation select defaults and make an account 
+* enter the console and run the following command as a root user
+
+       wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh
+
+* after the script has finished run the following command
+
+       rm '.deb ubuntu-desktop.sh
+       shutdown -h now
+
+* take a snapshot of the vm by right click and name it to base and save. 
+* go into the vm settings and put it on the 480-WAN network and power it on.
+* select CD/DVD drive on host device 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/e81bdb02-6dc2-47ab-80bc-4c33075fea72)
+
+* Edit the wired connection to look like the one below 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/1679e732-6ce8-4e00-a2ef-31a669515eb9)
+
+* you should be able to access champlain.edu and use tracepath in the console as well as ip address 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/eca1fbd1-f304-43a7-bba7-31ef6135ce49)
+
+
+
 
