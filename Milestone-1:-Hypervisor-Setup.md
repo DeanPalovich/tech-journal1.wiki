@@ -25,6 +25,11 @@
 
 * Click Upload in the top left and select all available services you want, I selected xubuntu and vyos
 * you can SSH into server by using putty with the hostname or IP address to see downloads 
+* Go into the networking tab and then to virtual switches tab, create a new one and pick the name 480-WAN and delete the uplink. Should look like this below
+![Screenshot 2024-01-23 233748](https://github.com/DeanPalovich/tech-journal1/assets/123338565/630a2b5e-e11b-4587-8e5b-49950d62b2a4)
+
+* Go into port group, make the name 480-WAN and choose virtual switch to 480-WAN like the one below
+![Screenshot 2024-01-23 233849](https://github.com/DeanPalovich/tech-journal1/assets/123338565/bfe60cd0-74b0-4752-bb82-3aa8d39c88db)
 
 
 ### Basic Config
