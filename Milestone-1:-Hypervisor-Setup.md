@@ -4,6 +4,7 @@
 * Install Rufus with ESXI 7 or 8 on the USB. You'll see an image like down below if your Rufus drive is set to go. 
 
 ![Screenshot 2024-01-23 195005](https://github.com/DeanPalovich/tech-journal1/assets/123338565/272fb265-67e9-4223-a181-b684cdea32b3)
+
 * Plug the USB in the server and reboot the server. 
 * Enter Bios by clicking F11 when booting, Select UEFI drive and wait for the installer to load.
 * Enter a new root password, and finish installing ESXI
@@ -21,7 +22,10 @@
 * Create a new datastore and name it datastore2-super #number you were given and select the drive and set to use full disk on VMFS6
 * Go into datastore2 and make a new folder called isos
 ![Screenshot 2024-01-23 232916](https://github.com/DeanPalovich/tech-journal1/assets/123338565/8b78bfee-2274-4ec1-a4ba-ee96dfe5db02)
-![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/e49d7acb-0a27-4cdd-a807-a518fdd76228)
+
+* Click Upload in the top left and select all available services you want, I selected xubuntu and vyos
+* you can SSH into server by using putty with the hostname or IP address to see downloads 
+
 
 ### Basic Config
 Start by adding two new admin users, one named deployer
