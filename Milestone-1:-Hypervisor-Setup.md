@@ -96,4 +96,5 @@
 
 ## xUbuntu and proof
 
-* Create a new vm 
+* Create a new vm with xUbuntu
+
