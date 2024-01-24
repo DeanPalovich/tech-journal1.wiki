@@ -98,3 +98,10 @@
 
 * Create a new vm with xUbuntu
 
+* copy the following inputs down below
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/25c5b408-d28d-43e3-9ac9-8dea72a6cdf4)
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/6c85f9f2-5114-4b16-8f03-ddb406cdca06)
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/57bb3c03-a115-47ce-b322-df4b8a990170)
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/7ab785c8-4286-438e-a164-770db03bdab5)
+
+
