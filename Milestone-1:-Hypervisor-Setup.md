@@ -5,7 +5,12 @@
 
 ![Screenshot 2024-01-23 195005](https://github.com/DeanPalovich/tech-journal1/assets/123338565/272fb265-67e9-4223-a181-b684cdea32b3)
 * Plug the USB in the server and reboot the server. 
-* Enter Bios 
+* Enter Bios by clicking F11 when booting, Select UEFI drive and wait for the installer to load.
+* Enter a new root password, and finish installing ESXI
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/bc542eb7-cd84-4f68-9a82-36e32c9fd229)
+
+* Onc
 
 ## Milestone 2
 ### Basic Config
