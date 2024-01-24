@@ -1,6 +1,5 @@
 ## ESXI Installation
 First you want to check the Ip address you have in your network assignments which will be under the IPMI column
-
 test here
 ## Milestone 2
 ### Basic Config
