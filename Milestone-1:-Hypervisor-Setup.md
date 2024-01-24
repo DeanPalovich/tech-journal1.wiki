@@ -1,5 +1,4 @@
-# MGMT2 Configuration
-## Milestone 1
+## ESXI Installation
 N/A
 ## Milestone 2
 ### Basic Config
