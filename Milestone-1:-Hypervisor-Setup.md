@@ -37,9 +37,61 @@
 *  name it 480-FW with Compatibility ESXi , Guest OS LInux, Guest OS version Debian Linux 10 64bit
 ![Screenshot 2024-01-23 234501](https://github.com/DeanPalovich/tech-journal1/assets/123338565/3e410117-5a03-4546-b3c4-91988c343184)
 
-*select datastore 2
+* select datastore 2
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/84056dad-e233-4486-94af-8e51230b0838)
 
+* set customize settings to the ones below
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/2a559c3f-7f56-45dc-91ff-606d819a5c94)
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/e01c0d0e-2606-4524-b85a-fddcc0aa1e37)
+
+
+* boot the VM, use the console and login into vyos with default credentials username(vyos) password(vyos).
+* Install by using the "Install image" command and enter the default options until installation is finished.
+* Reboot the system and now you can run commands to set of the firewall.
+* Run commands in the console
+
+configure
+show interfaces
+delete interfaces ethernet eth0 hw-id
+delete interfaces ethernet eth1 hw-id
+commit
+save
+set interfaces ethernet eth0 address dhcp
+set service ssh listen-address 0.0.0.0
+commit
+save
+exit
+poweroff
+
+* edit the VM settings and change the CD/DVD drive into host device shown below
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/c20483c6-319d-4d5e-a013-0991540c2508)
+
+* take a snapshot of the vm by right click and name it to base and save. 
+* power on the vm and change second network adapter to 480-WAN.
+* Run commands in the console
+
+show interfaces 
+configure
+set system host-name 480-fw
+delete interfaces ethernet eth0 address dhcp
+set interfaces ethernet eth0 address (your_"vyos-480x eth0"_address)/24
+set protocols static route 0.0.0.0/0 next-hop 192.168.7.250
+set interfaces ethernet eth0 description CYBERLAB
+set interfaces ethernet eth1 description 480-WAN
+set interfaces ethernet eth1 address 10.0.17.2/24
+set system name-server 192.168.4.4
+set system name-server 192.168.4.5
+set service dns forwarding listen-address 10.0.17.2
+set service dns forwarding allow-from 10.0.17.0/24
+set service dns forwarding system
+set nat source rule 10 source address 10.0.17.0/24
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 translation address masquerade
+commit
+save
+
+---------------------
 Start by adding two new admin users, one named deployer
 
 Configuration in Ubuntu is a little different then other OS's
