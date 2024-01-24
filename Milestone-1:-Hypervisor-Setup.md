@@ -51,18 +51,18 @@
 * Reboot the system and now you can run commands to set of the firewall.
 * Run commands in the console
 
-configure
-show interfaces
-delete interfaces ethernet eth0 hw-id
-delete interfaces ethernet eth1 hw-id
-commit
-save
-set interfaces ethernet eth0 address dhcp
-set service ssh listen-address 0.0.0.0
-commit
-save
-exit
-poweroff
+`configure
+`show interfaces
+`delete interfaces ethernet eth0 hw-id
+`delete interfaces ethernet eth1 hw-id
+`commit
+`save
+`set interfaces ethernet eth0 address dhcp
+`set service ssh listen-address 0.0.0.0
+`commit
+`save
+`exit
+`poweroff
 
 * edit the VM settings and change the CD/DVD drive into host device shown below
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/c20483c6-319d-4d5e-a013-0991540c2508)
