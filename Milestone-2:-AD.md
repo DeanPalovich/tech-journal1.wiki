@@ -25,7 +25,7 @@
 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/03daeced-9a8b-4dd2-b613-8ea3b32b1eb2)
 
-
+`nano /etc/dhcp/dhcpd.conf`
 
 * Enter Bios by clicking F11 when booting, Select UEFI drive and wait for the installer to load.
 * Enter a new root password, and finish installing ESXI
