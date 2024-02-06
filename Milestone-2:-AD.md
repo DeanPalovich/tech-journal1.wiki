@@ -47,6 +47,8 @@
 * after this command you will get the following screenshot and say "Y"
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/5894e01a-dae2-4aab-9ffc-56fd343739d2)
 * do the following below 
+       
+
        New-ADUser -Name miles-adm.cummings -AccountPassword (Read-Host -Prompt 'Enter a Password for this user' -AsSecureString) -Passwordneverexpires $true -Enabled $true
        Add-ADGroupMember -Identity "Domain Admins" -Members miles-adm.cummings
        Install-WindowsFeature DNS
