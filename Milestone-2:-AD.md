@@ -39,7 +39,7 @@
 * Before you can do anything on DC1 make an admin password and configure network shown below
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/462efe78-7368-4034-bba8-6285db6eb6b2)
 
-* now you can ssh and do the following below 
+* now you can ssh and do the following below and change computer name to dc1-(yourname)
 
 
        Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
