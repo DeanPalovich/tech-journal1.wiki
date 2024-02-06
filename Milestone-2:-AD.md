@@ -10,11 +10,23 @@
 * Go into Sconfig and change settings to manual and to DownloadOnly and set date and time to UTC-05:00 Eastern
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/616ca0ec-1406-47b9-94cd-3be518d1449d)
 
-* Next you want to download and install updates which will take a while to process them all so watch a youtube vid https://www.youtube.com/@dazzkel4593 or do something in the meantime
+* Next you want to download and install updates which will take a while to process them all so watch a youtube vid https://www.youtube.com/@dazzkel4593 or do something in the meantime.
 
-* 
+* You may need to do this up to 2-3 times until you see the image below.
 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/c0e46fad-c0c8-48c4-a996-f6230998ef88)
+
+* After the updates are complete you can do the following below and install VMWare Tools
  
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/6d8fb137-9d24-4f8f-928e-d5cdc0a11c9d)
+* go back in the vm and in the vm file explorer click on DVD drive and run setup64 and restart when the message shows up.
+* next use a 'wget https://tinyurl.com/480sysprep -OutFile windows-prep.ps1'
+* Open it with notepad 'notepad ./windows-prep.ps1' and make the changes down below
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/03daeced-9a8b-4dd2-b613-8ea3b32b1eb2)
+
+
+
 * Enter Bios by clicking F11 when booting, Select UEFI drive and wait for the installer to load.
 * Enter a new root password, and finish installing ESXI
 * Once installed remove the USB and reboot.
