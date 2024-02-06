@@ -20,8 +20,8 @@
  
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/6d8fb137-9d24-4f8f-928e-d5cdc0a11c9d)
 * go back in the vm and in the vm file explorer click on DVD drive and run setup64 and restart when the message shows up.
-* next use a 'wget https://tinyurl.com/480sysprep -OutFile windows-prep.ps1'
-* Open it with notepad 'notepad ./windows-prep.ps1' and make the changes down below
+* next use a `wget https://tinyurl.com/480sysprep -OutFile windows-prep.ps1`
+* Open it with notepad `notepad ./windows-prep.ps1` and make the changes down below
 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/03daeced-9a8b-4dd2-b613-8ea3b32b1eb2)
 
