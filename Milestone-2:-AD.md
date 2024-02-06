@@ -43,7 +43,7 @@
 
 
        Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
-       Install-ADDSForest -DomainName "miles.local"
+       Install-ADDSForest -DomainName "dean.local"
 * after this command you will get the following screenshot and say "Y"
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/5894e01a-dae2-4aab-9ffc-56fd343739d2)
 * do the following below 
