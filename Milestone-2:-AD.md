@@ -61,21 +61,34 @@
        Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "vcenter.dean.local"
        Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480-fw.dean.local"
 
+* now we can run a remote desktop command to remote desktop into dc with the commands below
 
+       Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0
+       Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
-----------------------------------
-       configure
-       show interfaces
-       delete interfaces ethernet eth0 hw-id
-       delete interfaces ethernet eth1 hw-id
-       commit
-       save
-       set interfaces ethernet eth0 address dhcp
-       set service ssh listen-address 0.0.0.0
-       commit
-       save
-       exit
-       poweroff
+* now on ubuntu you can do any of the following remote desktop applications https://www.debugpoint.com/best-remote-desktop-clients-ubuntu/#google_vignette
+* I went with remmina because that's what I was taught to use and the following commands below on how to install 
+
+        sudo apt update -y
+        sudo apt install -y remmina remmina-plugin-rdp remmina-plugin-secret remmina-plugin-spice
+        remmina
+
+* To remote desktop you put the Ip address of the machine you want to remote desktop and then put the credentials in
+
+* To install the rest of DHCP run the following command
+
+       Install-WindowsFeature DHCP -IncludeManagementTools
+       netsh dhcp add securitygroups
+       Restart-Service dhcpserver
+       Add-DhcpServerv4Scope -name "dean.local" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active
+       Set-DhcpServerv4Scope -ScopeId 10.0.17.0 -LeaseDuration 1.00:00:00
+       Set-DhcpServerv4OptionValue -ScopeID 10.0.17.0 -DnsDomain dean.local -DnsServer 10.0.17.4 -Router 10.0.17.2
+
+* On your administrator account run this command below
+
+ 
+       Add-DhcpServerInDC -DnsName dean.local -IpAddress 10.0.17.4
+       shutdown /r
 
 
 
