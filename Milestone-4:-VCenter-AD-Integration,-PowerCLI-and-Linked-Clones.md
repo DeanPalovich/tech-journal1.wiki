@@ -58,3 +58,16 @@
 
 ## vcenter Identity Source
 * go back into vcenter and enter the following below 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/a805df7c-76bd-4501-bbf9-75f09c89fa76)
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/bf86014a-c736-483e-8b25-44ea1d6d6ccf)
+
+* note for me was my primary server url was ldaps:..dc1-dean.dean.local 
+
+* now you should be able to see it down below 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/e1110c8e-636c-45ad-a3ae-9d2a75fad970)
+* go into users and groups and click on groups and go into administrators tab 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/7601b547-497c-4007-9bd9-80383ed1a3c9)
+* edit it have your user down there like below 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/861df01c-fedf-4ba4-afa3-d0519ae0906f)
+
+
