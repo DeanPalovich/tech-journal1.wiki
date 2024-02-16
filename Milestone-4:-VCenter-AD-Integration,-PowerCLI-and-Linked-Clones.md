@@ -12,12 +12,34 @@
 * next you can restart dc1 and see it in the manager like down below 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/0157bab8-5f25-4214-8a8a-410cb930b82e)
 
-## Getting Vcenter to the Domain
+## Getting vCenter to the Domain
 
-* Once the CA is added go into the vsphere by using a tab in xubuntu and on the left click the `Administration> to Single Sign On > to configurations`
+* Once the CA is added go into the vSphere by using a tab in xubuntu and on the left click the `Administration> to Single Sign On > to configurations`
 * Click on Join AD
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/eeeae9b3-ecf3-445c-bd35-b99892a77a87)
 * Enter your AD Credentials like down below and click join 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/bcf1bf1c-5982-430f-abac-49fde9d7e8b2)
 * This is where I ran into problems as I could not join the domain and then I decided to restart the node to see if that would help my case and then my entire vSphere collapsed 
+## Fixing the problem
+* make sure that your vSphere is healthy and may take some time to get back up
+* the issue I had where I couldn't set the domain was because my times were off for my esxi, dc, and vsphere
+* we have to make sure all the time clocks are connected 
 
+* for vCenter go into vCenter Management interface -> time -> set to host 
+* for ESXI you went to ESXI host ->  Configuration > Time Configuration > Properties > pool.ntp.org DC: 
+* for dc1 windows cmd you put w32tm /config /manualpeerlist:pool.ntp.org /syncfromflags:manual /update 
+*for dc1 going into powershell and run these commands `Stop-Service w32time` and `Start-Service w32time`
+*vSphere will take a whole to update so now you can do the next steps on dc 
+* go into active directory computers and users in the tools tab shown below and make a new operational unit call it 480
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/0fd368b2-8e6f-4d18-8194-05fe7796282c)
+
+* do the same but make it in 480 called Accounts
+* make another one inside Accounts and call is ServiceAccounts 
+* It should look something like this
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/9323d543-b319-4505-ba9b-d16736590dba)
+* now we want to make a new user to control the vCenter and call it vcenteridap with a strong password 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/80f3d9d7-a736-4a58-99d2-bbb184c47a83)
+
+* Do a reboot of DC1 and run the following command below and to get the SSL certificate
+
+      openssl s_client -connect dc1-dean.dean.local:636 -showcerts
