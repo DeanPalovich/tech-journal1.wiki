@@ -43,3 +43,18 @@
 * Do a reboot of DC1 and run the following command below and to get the SSL certificate
 
       openssl s_client -connect dc1-dean.dean.local:636 -showcerts
+
+* will get something to look like this down below
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/add0e0d6-8dff-42f8-8fb6-d5a9f70b496f)
+
+* next we will go into DC1 and in the accounts tab add your adm user simply by going into users and dragging it into 480>Accounts tab and then make a new group call it vcenter-admins
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/431ce71f-7d94-4b32-a781-49bfc2cafcc9)
+
+* add your adm user account into that group 
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/64fa2d2a-13e6-4877-9e5e-f5eb32a68d2b)
+
+## vcenter Identity Source
+* go back into vcenter and enter the following below 
