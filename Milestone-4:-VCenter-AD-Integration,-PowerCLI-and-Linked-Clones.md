@@ -28,8 +28,8 @@
 * for vCenter go into vCenter Management interface -> time -> set to host 
 * for ESXI you went to ESXI host ->  Configuration > Time Configuration > Properties > pool.ntp.org DC: 
 * for dc1 windows cmd you put w32tm /config /manualpeerlist:pool.ntp.org /syncfromflags:manual /update 
-*for dc1 going into powershell and run these commands `Stop-Service w32time` and `Start-Service w32time`
-*vSphere will take a whole to update so now you can do the next steps on dc 
+* for dc1 going into powershell and run these commands `Stop-Service w32time` and `Start-Service w32time`
+* vSphere will take a whole to update so now you can do the next steps on dc 
 * go into active directory computers and users in the tools tab shown below and make a new operational unit call it 480
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/0fd368b2-8e6f-4d18-8194-05fe7796282c)
 
