@@ -27,7 +27,7 @@
 
 * for vCenter go into vCenter Management interface -> time -> set to host 
 * for ESXI you went to ESXI host ->  Configuration > Time Configuration > Properties > pool.ntp.org DC: 
-* for dc1 windows cmd you put w32tm /config /manualpeerlist:pool.ntp.org /syncfromflags:manual /update 
+* for dc1 windows cmd you put `w32tm /config /manualpeerlist:pool.ntp.org /syncfromflags:manual /update` 
 * for dc1 going into powershell and run these commands `Stop-Service w32time` and `Start-Service w32time`
 * vSphere will take a whole to update so now you can do the next steps on dc 
 * go into active directory computers and users in the tools tab shown below and make a new operational unit call it 480
@@ -35,7 +35,7 @@
 
 * do the same but make it in 480 called Accounts
 * make another one inside Accounts and call is ServiceAccounts 
-* It should look something like this
+* It should look something like this down below 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/9323d543-b319-4505-ba9b-d16736590dba)
 * now we want to make a new user to control the vCenter and call it vcenteridap with a strong password 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/80f3d9d7-a736-4a58-99d2-bbb184c47a83)
