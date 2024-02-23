@@ -1,5 +1,5 @@
-## Installing Windows Certificate Authority
-
+## 4.1 Active Directory LDAPs SSO Provider
+* We want to install the windows certificate authority
 * We want to ssh in from xubuntu to dc1 and add the Active Directory Certificate Services.
 
 
@@ -70,4 +70,35 @@
 * edit it have your user down there like below 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/861df01c-fedf-4ba4-afa3-d0519ae0906f)
 
+* I ran into an issue where my group didnt work and vsphere was not having it so I had to manually put dean-adm, shown below
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/6fb1724b-9f6c-47c7-b701-52187370c8ef)
 
+* now my user is signed in vsphere and set the single sign on identity sources to your user for default
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/1561cccf-ccce-4452-a6cd-e736d9cc1e7b)
+
+## 4.2 Powershell, PowerCLI and Our First Clone
+
+* head onto xubuntu wan and put down these commands for ansible and powerCLI Dependencies link here https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies/
+#Ansible commands 
+     sudo apt install sshpass python3-paramiko git
+     sudo apt-add-repository ppa:ansible/ansible
+     sudo apt update
+     sudo apt install ansible
+     ansible --version
+
+
+     cat >> ~/.ansible.cfg << EOF                                                              
+     [defaults]
+     host_key_checking = false
+     EOF
+
+# PowerCLI commands
+     sudo snap install powershell --classic
+     pwsh
+     Write-Host $PSVersionTable
+     Install-Module VMware.PowerCLI -Scope CurrentUser
+     Get-Module VMware.PowerCLI -ListAvailable
+     Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
+     Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
+
+* we can use
