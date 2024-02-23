@@ -79,7 +79,7 @@
 ## 4.2 Powershell, PowerCLI and Our First Clone
 
 * head onto xubuntu wan and put down these commands for ansible and powerCLI Dependencies link here https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies/
-#Ansible commands 
+### Ansible commands 
      sudo apt install sshpass python3-paramiko git
      sudo apt-add-repository ppa:ansible/ansible
      sudo apt update
@@ -92,7 +92,7 @@
      host_key_checking = false
      EOF
 
-# PowerCLI commands
+### PowerCLI commands
      sudo snap install powershell --classic
      pwsh
      Write-Host $PSVersionTable
