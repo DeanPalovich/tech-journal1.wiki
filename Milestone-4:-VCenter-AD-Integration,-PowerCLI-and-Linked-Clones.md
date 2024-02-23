@@ -118,10 +118,28 @@
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/2f2b130f-e99e-4e8b-a23c-9d9f3aa38d0e)
 
 * the `$ds` command is what sets what datastore to use
-     $ds = Get-Datastore -Name “datastore1-super16”
+       $ds = Get-Datastore -Name “datastore1-super16”
 
 * `$linkedClone` commands are for the links of the clone vms you make and you can make one with the command below
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/770c37b6-30d1-4780-94a8-5830ef5e0a73)
 * another example 
-     $linkedvm = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+       $linkedvm = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+
+* we can make a new vm with the `$newvm` command and we will make "server.2019.gui.base"
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/028bc41c-d1cc-4f91-bb8b-93c95ff512c0)
+
+        $newvm = New-VM -Name “server.2019.gui.base” -VM $linkedvm -VMHost $vmhost -Datastore $ds
+* will take some time but once thats finished you can check with `$newvm`
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/796267a0-3ba4-4f89-a273-72d7f18fbb10)
+* we can make a new snap shot with the command below
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/5d8c29ba-a8bf-44b8-a6ee-998bf21a0c01)
+
+* we can check that it installed with the command below 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/9c2c654f-2ad0-4b92-8160-c74a3348cfd0)
+* we can remove the linked clone by running this command
+        $linkedvm | Remove-VM
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/edf51d2e-584f-4ab9-8c33-05f694ecc7fd)
+* Had to make a PowerCLI script and call it cloner.ps1 had a reference from https://greenmountaincyber.com/docs/topics/vmware/powercli/extracting-snapshots/
+
 
