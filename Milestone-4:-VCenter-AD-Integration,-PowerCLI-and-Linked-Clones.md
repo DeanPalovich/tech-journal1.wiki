@@ -101,4 +101,27 @@
      Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
      Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 
-* we can use
+* we can use `pwsh` command to use access from powershell within linux
+* you want to run the command below since that will connect our vcenter 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/c620f8f2-6e9f-48e5-a010-48789ca1215e)
+
+* now we want to run the command `Get-VM` to see our vms we have listed 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/6ba6a995-1006-4fab-80a3-f01266db38ff)
+
+* now we can use that command again to find our vm name with the commands down below
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/f81c48f0-df4f-4c10-8666-efe9580e95fa)
+* we can also take a snapshot of the vms with the `Get-Snapshot`
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/a18391c8-d7ff-409e-9a93-7e6f75378fb7)
+* we also have `Get-VMHost` to see the host VM
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/ae98f071-dcd0-4c70-8d9e-3eee6eb7dcc7)
+* We have `Get-DataStore` to see the datastores on the vcenter
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/2f2b130f-e99e-4e8b-a23c-9d9f3aa38d0e)
+
+* the `$ds` command is what sets what datastore to use
+     $ds = Get-Datastore -Name “datastore1-super16”
+
+* `$linkedClone` commands are for the links of the clone vms you make and you can make one with the command below
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/770c37b6-30d1-4780-94a8-5830ef5e0a73)
+* another example 
+     $linkedvm = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+
