@@ -141,5 +141,8 @@
         $linkedvm | Remove-VM
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/edf51d2e-584f-4ab9-8c33-05f694ecc7fd)
 * Had to make a PowerCLI script and call it cloner.ps1 had a reference from https://greenmountaincyber.com/docs/topics/vmware/powercli/extracting-snapshots/
+[Cloner.ps1](https://github.com/DeanPalovich/tech-journal1/blob/main/Cloner.ps1)
 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/13b13ad3-d7c3-485c-acbc-61666cd9197d)
 
+## Milestone 4.3 Ubuntu Server Base VM and Linked Clone
