@@ -146,3 +146,41 @@
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/13b13ad3-d7c3-485c-acbc-61666cd9197d)
 
 ## Milestone 4.3 Ubuntu Server Base VM and Linked Clone
+
+* make 2 new folders one being called `PROD` and the other being `BASEVM` and put the clones in `BASEVM` and non clones in `Prod`
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/642adb91-4e80-4646-b2b5-e39aa25a6636)
+* next download ubuntu server 22.04.4 link here https://ubuntu.com/download/server and put it on datastore2 with isos file to be able to make a vm in esxi
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/33d23f9d-150f-4081-aee1-a86b56772b91)
+
+* Create a new vm follow below
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/7cbb500b-ee32-44ca-b033-8cabcb23c936)
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/1fd31155-88a6-4c42-8ae5-edcc9c8e594c)
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/473aa750-c164-486f-9eef-98acec539646)
+* put that in your Basevm folder 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/6d48397e-eab9-4735-b9e2-780e6286dc66)
+* now go into ubuntu server power it on and do the basic configs and you can follow this guide https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/
+* set the user like down below and make any password you want
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/2f17aa60-03cc-43aa-a11a-8973db68079b)
+
+* make sure to install OpenSSH Server when done installing you will be prompted a reboot and do so to keep moving on
+* once you are in we want to get rid of IPv6 so run the following commands below
+           sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+           sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+           sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+* there will be a script we have to on the link provided above and here is the command to do so below
+           wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh
+* once it installs run the command with 
+           sudo bash ubuntu-server.sh
+* now you can shut down and get ready to clone it into awx
+* now you can run the following codes below
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/f072f537-7a68-4a01-943b-f5c96feaabae)
+
+* then you can use the cloner to finish the steps easily 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/03fc26fe-4f27-4f5f-8345-8a009db9485a)
+
+* and you should have awx and connected to the network and dhcp ip but going and check the ip
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/818a0e6e-df36-4966-8e41-8ba98d7a2f26)
+
