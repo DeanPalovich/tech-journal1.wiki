@@ -95,8 +95,8 @@
 * make a new folder called inventories and within inventories make a file called fw-blue1-vars.txt
 * Open the file you made and then enter the following down below
 
-[vyos]
-10.0.17.102 hostname=fw-blue1 mac=00:50:56:bd:31:ba wan_ip=10.0.17.200 lan_ip=10.0.5.2 lan=10.0.5.0/24 name_server=10.0.17.4 gateway=10.0.17.2
+        [vyos]
+        10.0.17.102 hostname=fw-blue1 mac=00:50:56:bd:31:ba wan_ip=10.0.17.200 lan_ip=10.0.5.2 lan=10.0.5.0/24 name_server=10.0.17.4 gateway=10.0.17.2
 
         [vyos:vars]
         ansible_python_interpreter=/usr/bin/python3
@@ -107,5 +107,5 @@
         cd ansible
         ansible-playbook -i inventories/fw-blue-vars.txt --user vyos --ask-pass vyos-config.yml
 
-* Demo video link down below \/
+* Demo video link down below
 
