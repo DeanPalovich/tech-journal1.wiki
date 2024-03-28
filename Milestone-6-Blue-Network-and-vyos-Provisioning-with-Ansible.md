@@ -1,7 +1,76 @@
 ## Blue Network and VyOS provisioning with ansible
 * We are going to have to change the files up a little bit but will # the old ones so that they are still in the file
 
-* will have to check back at the functions but the code can be found here [cool code here](https://github.com/DeanPalovich/tech-journal1/blob/main/modules/480-utils/480-utils.psm1)
+* on xubuntu wan enter the following code in editor to make a vswitch
+
+         function Create_vSwitch([string] $vSwitchName, [string] $portGroupName){
+              try{
+                  Write-Host $vSwitchName
+                  Write-Host $portGroupName
+
+                  New-VirtualSwitch -VMHost '192.168.7.26' -Name $vSwitchName
+                  Get-VMHost '192.168.7.26' | Get-VirtualSwitch -name $vSwitchName | New-VirtualPortGroup -Name $portGroupName
+               }
+               catch{
+                   Write-Host "Error with virtual switch and port group creation."
+                   exit
+               }
+           }
+
+* to use the clone feature you need to make a new linked clone of the vyos base image and call it blue1-fw
+* put this code in 480 driver 
+
+
+            #Milestone6-Blue1
+            Write-Host "Create a new virtual switch and port group"
+            $vSwitchName = Read-Host -Prompt "Enter the name of the virtual switch you wish to create"
+            $portGroupName = Read-Host -Prompt "Enter the name of the port group you wish to create"
+            Create_vSwitch -vSwitchName $vSwitchName -portGroupName $portGroupName
+            Get-VirtualSwitch
+            #Get-IP -vmName '480-fw' -vcenter_server 'vcenter.dean.local'
+            #New-Network -networkName 'BLUE1-LAN' -esxi_host_name '192.168.7.26' -vcenter_server 'venter.dean.local'
+
+
+* making a utility function with 480-utils psm1 which can start any number of vms with the name
+ 
+
+            function VMStatus([string] $vmToCheck){
+                Get-VM -Name $vmToCheck
+            }
+            function VMStart([string] $vmToStart){
+                try{
+                    Get-VM -Name $vmToStart
+                    Start-VM -VM $vmToStart -Confirm
+                 }
+                 catch {
+                     Write-Host "Your VM is already on"
+                  }
+             }
+
+             function VMStop([string] $vmToStop){
+                 try{
+                     Get-VM -Name $vmToStop
+                     Stop-VM -VM $vmToStop -Confirm
+                 }
+                 catch {
+                     Write-Host "Your VM is already off"
+                 }
+              }
+
+* in the 480 driver
+
+              #Milestone6.2
+              # Create Start and Stop Function
+              $vmToCheck = Read-Host -Prompt "Enter the name of the virtual machine you would like to ccheck the status of"
+              VMStatus -vmToCheck $vmToCheck
+              $vmToStart = Read-Host -Prompt "Enter the name of the virtual machine you would like to start"
+              VMStart -vmToStart $vmToStart
+              Get-VM
+              $vmToStop = Read-Host -Prompt "Enter the name of the virtual machine you would like to stop"
+              VMStop -vmToStop $vmToStop
+              Get-VM
+
+
 
 ### ansible
 
