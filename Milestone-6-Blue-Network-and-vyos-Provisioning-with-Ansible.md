@@ -61,7 +61,7 @@
 
               #Milestone6.2
               # Create Start and Stop Function
-              $vmToCheck = Read-Host -Prompt "Enter the name of the virtual machine you would like to ccheck the status of"
+              $vmToCheck = Read-Host -Prompt "Enter the name of the virtual machine you would like to check the status of"
               VMStatus -vmToCheck $vmToCheck
               $vmToStart = Read-Host -Prompt "Enter the name of the virtual machine you would like to start"
               VMStart -vmToStart $vmToStart
@@ -89,10 +89,10 @@
 * run this command afterwards to 
 
          cd ansible
-         ansible vyos -m ping -i inventories/fw-blue1-vars.txt --user vyos --ask-pass
+         ansible vyos -m ping -i inventory/fw-blue1-vars.txt --user vyos --ask-pass
 
 
-* make a new folder called inventories and within inventories make a file called fw-blue1-vars.txt
+* make a new folder called inventory and within inventory make a file called fw-blue1-vars.txt
 * Open the file you made and then enter the following down below
 
         [vyos]
@@ -105,7 +105,12 @@
 * in terminal run this command
 
         cd ansible
-        ansible-playbook -i inventories/fw-blue-vars.txt --user vyos --ask-pass vyos-config.yml
+        ansible-playbook -i inventory/fw-blue-vars.txt --user vyos --ask-pass vyos-config.yml
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/2fb24958-41f1-472a-97ec-6f31991d5e16)
+
 
 * Demo video link down below
+
+https://drive.google.com/file/d/1K7Hrkn_tgbYkRcRduWraxUs9inLwS8LL/view?usp=sharing
 
