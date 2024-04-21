@@ -6,7 +6,8 @@
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/1242f536-6d8f-4797-bdf3-1f32291ddde8)
 
 
-![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/f3007e44-1568-40a6-a2c2-9aede79f7d1f)
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/4c4957fd-1ba3-43ed-a83f-cc6046247a13)
+
 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/9a0fcaa0-2afe-479c-90ed-049dca48b25e)
 
