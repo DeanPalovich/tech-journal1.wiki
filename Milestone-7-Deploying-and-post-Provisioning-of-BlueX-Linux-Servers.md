@@ -22,9 +22,28 @@
 
 * to add the script type in the following command down below
 
-          curl -O https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh
+          curl https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh
           sudo bash rhel-sealer.sh
+* if you run into an issue saying hostname not found follow the commands down below
 
+* Open Terminal
+* Type su and enter to log in as the super user
+* Enter the root password
+* Type cat /etc/resolv.conf to check what DNS server your Fedora using. Mostly this will be your Modem IP address.
+* Now we have to Find a powerful DNS server. Luckily there is a open DNS server maintain by Google.
+* Go to [this page](https://developers.google.com/speed/public-dns/docs/using) and find out what are the "Google Public DNS IP addresses"
+* Today those are 8.8.8.8 and 8.8.4.4. But in future those may change.
+* Type vi /etc/resolv.conf to edit the resolv.conf file
+* Press Esc + i for insert data to file
+* Comment all the things in the file by inserting # at the begin of the each line. Do not delete anything because can be useful in future.
+* Type below two lines in the file
+
+        nameserver 8.8.8.8
+        nameserver 8.8.4.4
+
+* -Type Esc + : and then wq for save and exit
+
+* Now you are done and everything works fine (Not necessary to restart).
 
 
 
