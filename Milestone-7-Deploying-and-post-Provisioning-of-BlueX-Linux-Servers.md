@@ -9,5 +9,15 @@
 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/9a0fcaa0-2afe-479c-90ed-049dca48b25e)
 
+* Go into the Rocky box, run the installer, and make sure to customize the installer in these areas
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/94a3b109-31bb-4ac9-9b74-12f736b3082b)
+
+* in software make sure that minimal install is there and standard install for rocky
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/a3a241c4-a0ce-48f4-99a3-cfa9d4fdc5f5)
+
+* then click Begin to install for your rocky box
+
+
 
 
