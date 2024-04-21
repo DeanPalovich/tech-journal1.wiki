@@ -16,7 +16,7 @@
 * in software make sure that minimal install is there and standard install for rocky
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/a3a241c4-a0ce-48f4-99a3-cfa9d4fdc5f5)
 
-* then click Begin to install for your rocky box
+* then click Begin to install for your rocky box, It may take a while for the installation so I recommend this link to pass the time https://www.youtube.com/@Dazzkel
 
 
 
