@@ -1,6 +1,6 @@
-# 7.1 Create a Rocky 9.1 Base VM
+# 7.1 Create a Rocky 9.3 Base VM
 * Download Rocky iso
-* use the following link [Rocky 9.1 minimal version](https://dl.rockylinux.org/vault/rocky/9.1/isos/x86_64/) and install on Esxi like we have been doing in the previous labs
+* use the following link [Rocky 9.3 version](https://rockylinux.org/download) and install on Esxi like we have been doing in the previous labs
 * Copy the following information down below and make sure it is thin provision
 
 ![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/1242f536-6d8f-4797-bdf3-1f32291ddde8)
@@ -44,6 +44,29 @@
 * -Type Esc + : and then wq for save and exit
 
 * Now you are done and everything works fine (Not necessary to restart).
+
+*take a snap shot of rocky and name it base
+
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/cc09ecb3-0341-4048-af4a-76f7bee220db)
+
+
+# 7.2 DHCP Services on fw-blue1 and a static (or dynamic) route on 480-fw
+
+
+* go to 480-fw and follow the lines of code down below 
+
+           configure
+           show protocols
+           set protocols static route 10.0.5.0/24 next-hop 10.0.17.200
+           commit
+           save   
+     
+* using ansible to make a playbook to create DHCP pool on fw-blue1
+* Create the vyos-config.yml file and the fw-blue1-vars.yaml file
+* Open fw-blue1 and put down the following codes 
+
+         configure
+         show service
 
 
 
