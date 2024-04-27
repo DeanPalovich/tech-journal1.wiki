@@ -85,3 +85,8 @@
             cat id_rsa.pub
 * use this for linux
 
+Here is the updated codes 
+* [all codes ](https://github.com/DeanPalovich/tech-journal1)
+* [all ansible codes ](https://github.com/DeanPalovich/tech-journal1/tree/main/ansible)
+* [all inventory codes ](https://github.com/DeanPalovich/tech-journal1/tree/main/ansible/inventory)
+
