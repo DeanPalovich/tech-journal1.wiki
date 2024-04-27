@@ -67,8 +67,21 @@
 
          configure
          show service
+ 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/d189e421-6501-47cd-9a4b-baa36b3c5423)
 
+* go back into Xubuntu-wan and run the ansible playbook command down below 
 
+          ansible-playbook -i inventory/fw-blue1-vars.yaml --ask-pass vyos-blue.yml
 
+![image](https://github.com/DeanPalovich/tech-journal1/assets/123338565/5ce42540-0684-4488-9dda-ba1bd0d6eb56)
 
+* create 3 rocky linux clones with 480 utils 
+
+* Create a public key by going to the linux terminal and enter the following below
+            mkdir -p $Home/.shh
+            chmod 0700 $HOME/.ssh
+            ssh-kegen
+            cat id_rsa.pub
+* use this for linux
 
