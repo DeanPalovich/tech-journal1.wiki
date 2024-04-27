@@ -6,4 +6,4 @@
 * [[Milestone 6 Blue Network and vyos Provisioning with Ansible ]]
 * [[Milestone 7 Deploying and post Provisioning of BlueX Linux Servers ]]
 * [[Milestone 8 Putting the Sec in DevSecOps ]]
-* [[Milestone 9 Blue1.Local]
+* [[Milestone 9 Blue1.Local]]
