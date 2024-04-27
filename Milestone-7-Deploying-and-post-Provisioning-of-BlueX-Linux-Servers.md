@@ -84,7 +84,7 @@
             ssh-kegen
             cat id_rsa.pub
 * use this for linux
-
+# 7.3 - 7.4
 Here is the updated codes 
 * [all codes ](https://github.com/DeanPalovich/tech-journal1)
 * [all ansible codes ](https://github.com/DeanPalovich/tech-journal1/tree/main/ansible)
