@@ -32,3 +32,4 @@ https://github.com/DeanPalovich/tech-journal1/tree/main/ansible
 * Windows-yml
 * Windows-playbook-yml
 
+* run the playbooks
