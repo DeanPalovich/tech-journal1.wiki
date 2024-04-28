@@ -17,9 +17,9 @@
 * note if your vm gui is bugged and cant scroll up click on it a few times for it to work
 
 * on 2019 server run the following command down below 
-          wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1 -o windows-prep.ps1
-          Unblock-File windows-prep.ps1
-          ./windows-prep.ps1
+            wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1 -o windows-prep.ps1
+            Unblock-File windows-prep.ps1
+             ./windows-prep.ps1
 * the box will then reboot
 
 * Take a snapshot of both boxes
