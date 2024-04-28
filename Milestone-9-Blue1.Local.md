@@ -27,3 +27,8 @@
 
 * make a linked clone of server 2019 put it on Blue-LAN and name it dc-blue1 and power on the machine
 * I made the following functions to add guest credentials 
+https://github.com/DeanPalovich/tech-journal1/tree/main/ansible
+
+* Windows-yml
+* Windows-playbook-yml
+
